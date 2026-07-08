@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Acceder{% endblock %}
+
+{% block content %}
+<main role="main">
+  <div class="container">
+    <div class="row mt-3">
+      <div class="col-md-9 mx-auto mb-5">
+        <form action="" method="post">
+          {% csrf_token %}
+          <h3 class="mb-4">Acceder</h3>
+          {{form.as_p}}
+          <button type="submit" class="btn btn-primary">Acceder</button>
+          <a href="{% url 'register' %}" class="btn btn-secondary ml-2">Registrarse</a>
+        </form>
+        <p class="mt-3">
+          <a href="{% url 'password_reset' %}">¿Olvidaste tu contraseña?</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</main>
+{% endblock %}
